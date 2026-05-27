@@ -1,0 +1,1104 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cantina Marchesi — Vini d'Eccellenza Italiana</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ivory': '#FAF7F2',
+                        'cream': '#F5F0E8',
+                        'wine': '#722F37',
+                        'wine-dark': '#4A1C23',
+                        'olive': '#556B2F',
+                        'earth': '#8B7355',
+                        'charcoal': '#2D2926',
+                    },
+                    fontFamily: {
+                        'serif': ['Cormorant Garamond', 'serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --ivory: #FAF7F2;
+            --cream: #F5F0E8;
+            --wine: #722F37;
+            --wine-dark: #4A1C23;
+            --olive: #556B2F;
+            --earth: #8B7355;
+            --charcoal: #2D2926;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--ivory);
+            color: var(--charcoal);
+            overflow-x: hidden;
+        }
+
+        .font-editorial {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Hero parallax effect */
+        .hero-parallax {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        /* Smooth reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                        transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.15s; }
+        .reveal-delay-2 { transition-delay: 0.3s; }
+        .reveal-delay-3 { transition-delay: 0.45s; }
+        .reveal-delay-4 { transition-delay: 0.6s; }
+
+        /* Luxury line animation */
+        .luxury-line {
+            width: 0;
+            transition: width 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .luxury-line.active {
+            width: 80px;
+        }
+
+        /* Image hover effects */
+        .img-luxury {
+            overflow: hidden;
+        }
+
+        .img-luxury img {
+            transition: transform 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .img-luxury:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Wine card hover */
+        .wine-card {
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .wine-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 60px rgba(74, 28, 35, 0.15);
+        }
+
+        /* Tab underline animation */
+        .tab-item::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            width: 0;
+            height: 1px;
+            background-color: var(--wine);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transform: translateX(-50%);
+        }
+
+        .tab-item:hover::after,
+        .tab-item.active::after {
+            width: 100%;
+        }
+
+        /* Button luxury hover */
+        .btn-luxury {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .btn-luxury::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .btn-luxury:hover::before {
+            left: 100%;
+        }
+
+        /* Grain texture overlay */
+        .grain-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--ivory);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--earth);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--wine);
+        }
+
+        /* Nav link hover */
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link span {
+            display: inline-block;
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .nav-link:hover span {
+            transform: translateY(-2px);
+        }
+
+        /* Floating elements */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, var(--wine) 0%, var(--earth) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Selection color */
+        ::selection {
+            background-color: var(--wine);
+            color: var(--ivory);
+        }
+    </style>
+</head>
+<body class="bg-ivory">
+    <!-- Grain Overlay -->
+    <div class="grain-overlay"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-700 py-6 lg:py-8">
+        <div class="max-w-[1600px] mx-auto px-8 lg:px-16 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <svg class="w-10 h-10 text-charcoal transition-transform duration-500 group-hover:scale-105" viewBox="0 0 48 48" fill="none">
+                    <path d="M24 4C13 4 4 13 4 24s9 20 20 20 20-9 20-20S35 4 24 4z" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M16 18c0-4 3.5-8 8-8s8 4 8 8c0 6-8 14-8 14s-8-8-8-14z" stroke="currentColor" stroke-width="1.2"/>
+                    <path d="M24 22v12M20 26h8" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+                </svg>
+                <span class="font-editorial text-2xl tracking-wide text-charcoal">Marchesi</span>
+            </a>
+
+            <!-- Main Nav -->
+            <div class="hidden lg:flex items-center gap-12">
+                <a href="#tradizione" class="nav-link text-xs uppercase tracking-[0.25em] text-charcoal/80 hover:text-charcoal font-light"><span>Tradizione</span></a>
+                <a href="#vini" class="nav-link text-xs uppercase tracking-[0.25em] text-charcoal/80 hover:text-charcoal font-light"><span>I Nostri Vini</span></a>
+                <a href="#storia" class="nav-link text-xs uppercase tracking-[0.25em] text-charcoal/80 hover:text-charcoal font-light"><span>La Nostra Storia</span></a>
+                <a href="#contatti" class="nav-link text-xs uppercase tracking-[0.25em] text-charcoal/80 hover:text-charcoal font-light"><span>Contatti</span></a>
+            </div>
+
+            <!-- CTA -->
+            <a href="#b2b" class="hidden md:flex items-center gap-2 btn-luxury bg-charcoal text-ivory px-6 py-3 text-xs uppercase tracking-[0.2em] font-light hover:bg-wine-dark">
+                <span>Richiedi Info</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                </svg>
+            </a>
+
+            <!-- Mobile Menu -->
+            <button id="mobileMenuBtn" class="lg:hidden p-2">
+                <svg class="w-6 h-6 text-charcoal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Panel -->
+    <div id="mobileMenu" class="fixed inset-0 bg-ivory z-40 flex items-center justify-center opacity-0 invisible transition-all duration-500">
+        <div class="text-center space-y-8">
+            <a href="#tradizione" class="block font-editorial text-3xl text-charcoal hover:text-wine transition-colors">Tradizione</a>
+            <a href="#vini" class="block font-editorial text-3xl text-charcoal hover:text-wine transition-colors">I Nostri Vini</a>
+            <a href="#storia" class="block font-editorial text-3xl text-charcoal hover:text-wine transition-colors">La Nostra Storia</a>
+            <a href="#contatti" class="block font-editorial text-3xl text-charcoal hover:text-wine transition-colors">Contatti</a>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0">
+            <img 
+                src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=1920&q=80" 
+                alt="Vigneto al tramonto" 
+                class="w-full h-full object-cover"
+                style="object-position: center 30%;"
+            >
+            <!-- Overlays -->
+            <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/60"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-black/30"></div>
+        </div>
+
+        <!-- Decorative Elements -->
+        <div class="absolute top-1/4 right-1/4 w-96 h-96 bg-wine/10 rounded-full blur-[120px] float-animation"></div>
+        <div class="absolute bottom-1/4 left-1/4 w-64 h-64 bg-olive/10 rounded-full blur-[100px] float-animation" style="animation-delay: -3s;"></div>
+
+        <!-- Content -->
+        <div class="relative z-10 max-w-[1400px] mx-auto px-8 lg:px-16 pt-32 pb-20">
+            <div class="grid lg:grid-cols-12 gap-8 items-end">
+                <!-- Left Column -->
+                <div class="lg:col-span-8 space-y-8">
+                    <!-- Small Label -->
+                    <div class="reveal space-y-4">
+                        <p class="text-ivory/70 text-xs uppercase tracking-[0.4em] font-light">Dal 1892 — Quarta Generazione</p>
+                        <div class="luxury-line h-px bg-wine/60"></div>
+                    </div>
+
+                    <!-- Main Title -->
+                    <h1 class="reveal reveal-delay-1 font-editorial text-5xl sm:text-6xl lg:text-7xl xl:text-8xl text-ivory leading-[0.95] font-light">
+                        Un buon vino merita<br>
+                        <span class="italic text-wine/90">Tempo e Dedizione.</span>
+                    </h1>
+
+                    <!-- Subtitle -->
+                    <p class="reveal reveal-delay-2 max-w-xl text-ivory/60 text-base lg:text-lg font-light leading-relaxed">
+                        Ogni bottiglia racconta la nostra storia, la passione per la terra 
+                        e l'impegno di quattro generazioni nella creazione di vini autentici.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="reveal reveal-delay-3 flex flex-wrap gap-4 pt-4">
+                        <a href="#vini" class="btn-luxury inline-flex items-center gap-3 bg-wine text-ivory px-8 py-4 text-sm uppercase tracking-[0.2em] font-light hover:bg-wine-dark transition-colors">
+                            <span>Esplora i Vini</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </a>
+                        <a href="#tradizione" class="inline-flex items-center gap-3 border border-ivory/30 text-ivory px-8 py-4 text-sm uppercase tracking-[0.2em] font-light hover:border-ivory/60 hover:bg-ivory/5 transition-all duration-500">
+                            <span>La Nostra Storia</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column - Stats -->
+                <div class="lg:col-span-4 lg:pl-12 reveal reveal-delay-4">
+                    <div class="border-l border-ivory/20 pl-8 space-y-8">
+                        <div>
+                            <p class="font-editorial text-5xl text-ivory mb-1">130+</p>
+                            <p class="text-ivory/50 text-sm uppercase tracking-wider">Anni di Tradizione</p>
+                        </div>
+                        <div>
+                            <p class="font-editorial text-5xl text-ivory mb-1">4</p>
+                            <p class="text-ivory/50 text-sm uppercase tracking-wider">Generazioni</p>
+                        </div>
+                        <div>
+                            <p class="font-editorial text-5xl text-ivory mb-1">12</p>
+                            <p class="text-ivory/50 text-sm uppercase tracking-wider">Etichette Selezionate</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 animate-bounce">
+            <span class="text-ivory/40 text-xs uppercase tracking-[0.3em] rotate-90 origin-center translate-y-8">Scroll</span>
+            <svg class="w-5 h-5 text-ivory/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- WINE CATEGORIES NAVIGATION -->
+    <section class="py-20 lg:py-32 bg-ivory relative">
+        <div class="max-w-[1400px] mx-auto px-8 lg:px-16">
+            <!-- Section Header -->
+            <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-16">
+                <div class="reveal">
+                    <p class="text-earth text-xs uppercase tracking-[0.3em] mb-4">Collezione</p>
+                    <h2 class="font-editorial text-4xl lg:text-5xl text-charcoal font-light">Scegli la Tua Esperienza</h2>
+                </div>
+                <p class="reveal reveal-delay-1 max-w-md text-charcoal/60 font-light leading-relaxed">
+                    Una selezione curata che esprime il carattere autentico del nostro territorio e la dedizione di ogni vendemmia.
+                </p>
+            </div>
+
+            <!-- Category Cards -->
+            <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Vini Rossi -->
+                <div class="reveal reveal-delay-1 group cursor-pointer">
+                    <div class="img-luxury relative aspect-[4/5] rounded-sm overflow-hidden bg-charcoal">
+                        <img 
+                            src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=800&q=80" 
+                            alt="Vini Rossi" 
+                            class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-700"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-8 lg:p-10">
+                            <div class="luxury-line h-px bg-wine mb-6 group-hover:w-20"></div>
+                            <h3 class="font-editorial text-3xl lg:text-4xl text-ivory mb-3">Vini Rossi</h3>
+                            <p class="text-ivory/60 text-sm font-light leading-relaxed mb-6">
+                                Barolo, Barbera, Nebbiolo — vini di struttura e eleganza che maturano lentamente nelle nostre cantine.
+                            </p>
+                            <span class="inline-flex items-center gap-2 text-ivory/80 text-xs uppercase tracking-[0.2em] group-hover:gap-4 transition-all duration-400">
+                                <span>Scopri</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vini Bianchi -->
+                <div class="reveal reveal-delay-2 group cursor-pointer">
+                    <div class="img-luxury relative aspect-[4/5] rounded-sm overflow-hidden bg-cream">
+                        <img 
+                            src="https://images.unsplash.com/photo-1547595628-c61a29f496f0?w=800&q=80" 
+                            alt="Vini Bianchi" 
+                            class="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity duration-700"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-8 lg:p-10">
+                            <div class="luxury-line h-px bg-olive mb-6 group-hover:w-20"></div>
+                            <h3 class="font-editorial text-3xl lg:text-4xl text-ivory mb-3">Vini Bianchi</h3>
+                            <p class="text-ivory/60 text-sm font-light leading-relaxed mb-6">
+                                Moscato, Arneis, Chardonnay — freschezza e mineralità che raccontano le nostre colline.
+                            </p>
+                            <span class="inline-flex items-center gap-2 text-ivory/80 text-xs uppercase tracking-[0.2em] group-hover:gap-4 transition-all duration-400">
+                                <span>Scopri</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spumanti -->
+                <div class="reveal reveal-delay-3 group cursor-pointer">
+                    <div class="img-luxury relative aspect-[4/5] rounded-sm overflow-hidden bg-wine-dark">
+                        <img 
+                            src="https://images.unsplash.com/photo-1598618356794-eb1720430eb4?w=800&q=80" 
+                            alt="Spumanti" 
+                            class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-700"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-8 lg:p-10">
+                            <div class="luxury-line h-px bg-gold-400 mb-6 group-hover:w-20" style="--tw-bg-opacity: 1; background-color: rgb(212 175 55);"></div>
+                            <h3 class="font-editorial text-3xl lg:text-4xl text-ivory mb-3">Spumanti</h3>
+                            <p class="text-ivory/60 text-sm font-light leading-relaxed mb-6">
+                                Metodo Classico e Charmat — bollicine che celebrano i momenti più preziosi della vita.
+                            </p>
+                            <span class="inline-flex items-center gap-2 text-ivory/80 text-xs uppercase tracking-[0.2em] group-hover:gap-4 transition-all duration-400">
+                                <span>Scopri</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRADITION SECTION -->
+    <section id="tradizione" class="py-24 lg:py-40 bg-cream relative overflow-hidden">
+        <!-- Decorative Background Element -->
+        <div class="absolute top-0 right-0 w-1/2 h-full opacity-5">
+            <svg viewBox="0 0 200 200" class="w-full h-full">
+                <circle cx="150" cy="100" r="120" fill="var(--wine)" />
+            </svg>
+        </div>
+
+        <div class="max-w-[1600px] mx-auto px-8 lg:px-16">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+                <!-- Images Column -->
+                <div class="lg:col-span-5 order-2 lg:order-1">
+                    <div class="relative">
+                        <!-- Main Image -->
+                        <div class="reveal img-luxury relative">
+                            <img 
+                                src="https://www.investimentoredditizioesostenibile.it/wp-content/uploads/2020/12/etf-invecchiamento-popolazione.jpg" 
+                                alt="Tradizione familiare" 
+                                class="w-full aspect-[3/4] object-cover grayscale hover:grayscale-0 transition-all duration-1000"
+                            >
+                            <div class="absolute -bottom-6 -right-6 w-48 h-48 border border-wine/20 -z-10"></div>
+                        </div>
+                        
+                        <!-- Floating Secondary Image -->
+                        <div class="reveal reveal-delay-2 absolute -bottom-12 -left-8 w-48 lg:w-56 img-luxury shadow-2xl">
+                            <img 
+                                src="https://images.unsplash.com/photo-1528823872057-9c018a7a7553?w=600&q=80" 
+                                alt="Dettaglio vigneto storico" 
+                                class="w-full aspect-square object-cover grayscale hover:grayscale-0 transition-all duration-1000"
+                            >
+                        </div>
+
+                        <!-- Year Badge -->
+                        <div class="reveal reveal-delay-3 absolute top-8 -left-4 lg:-left-8 bg-wine text-ivory px-6 py-4">
+                            <p class="font-editorial text-3xl">1892</p>
+                            <p class="text-ivory/70 text-xs uppercase tracking-wider mt-1">Anno Fondazione</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Column -->
+                <div class="lg:col-span-7 order-1 lg:order-2">
+                    <div class="lg:pl-12">
+                        <!-- Label -->
+                        <div class="reveal mb-8">
+                            <p class="text-wine text-xs uppercase tracking-[0.4em] font-medium">La Nostra Essenza</p>
+                        </div>
+
+                        <!-- Title -->
+                        <h2 class="reveal reveal-delay-1 font-editorial text-4xl lg:text-6xl xl:text-7xl text-charcoal leading-[1.1] mb-10 font-light">
+                            LE RADICI<br><span class="italic text-wine/80">DI TUTTO</span>
+                        </h2>
+
+                        <!-- Body Text -->
+                        <div class="reveal reveal-delay-2 space-y-6 text-charcoal/70 font-light leading-relaxed text-lg">
+                            <p>
+                                Le cose fatte bene richiedono tempo, attenzione e la capacità di custodire ciò che conta davvero.
+                            </p>
+                            <p>
+                                La nostra storia nasce da un legame profondo con la terra, dal rispetto per i suoi tempi e dalla volontà di seguire ogni fase con cura, generazione dopo generazione.
+                            </p>
+                            <p>
+                                Non abbiamo mai inseguito la velocità o i grandi numeri. Abbiamo sempre creduto nel valore delle cose costruite lentamente, con dedizione quotidiana e attenzione verso ogni dettaglio.
+                            </p>
+                        </div>
+
+                        <!-- Quote -->
+                        <blockquote class="reveal reveal-delay-3 mt-12 pl-8 border-l-2 border-wine/30">
+                            <p class="font-editorial text-2xl lg:text-3xl italic text-charcoal/80">
+                                "Il vino non si fa, si aspetta."
+                            </p>
+                            <cite class="block mt-4 text-sm text-charcoal/50 not-italic">— Nonno Giuseppe Marchesi, 1952</cite>
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTINUITÀ ED EVOLUZIONE SECTION -->
+    <section id="storia" class="py-24 lg:py-40 bg-charcoal relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute top-0 left-0 w-full h-full" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 40px 40px;"></div>
+        </div>
+
+        <div class="max-w-[1600px] mx-auto px-8 lg:px-16 relative">
+            <!-- Section Header -->
+            <div class="max-w-3xl mb-20">
+                <div class="reveal mb-6">
+                    <p class="text-olive text-xs uppercase tracking-[0.4em] font-medium">Il Nostro Percorso</p>
+                </div>
+                <h2 class="reveal reveal-delay-1 font-editorial text-4xl lg:text-6xl xl:text-7xl text-ivory leading-[1.1] font-light mb-8">
+                    CONTINUITÀ<br><span class="italic text-wine/80">ED EVOLUZIONE</span>
+                </h2>
+                <div class="reveal reveal-delay-2 w-20 h-px bg-wine/50"></div>
+            </div>
+
+            <!-- Text Block -->
+            <div class="reveal reveal-delay-2 grid lg:grid-cols-3 gap-12 mb-20">
+                <div class="lg:col-span-2">
+                    <p class="text-ivory/60 font-light leading-relaxed text-lg">
+                        Tradizione significa custodire un'identità. Evoluzione significa continuare a migliorarla nel tempo.
+                    </p>
+                    <p class="text-ivory/60 font-light leading-relaxed text-lg">
+                        Tradizione significa custodire un'identità. Evoluzione significa continuare a migliorarla nel tempo.
+                    </p>
+                    <p class="text-ivory/60 font-light leading-relaxed text-lg">
+                        Tradizione significa custodire un'identità. Evoluzione significa continuare a migliorarla nel tempo.
+                    </p>
+                </div>
+                <div>
+                    <p class="text-ivory/60 font-light leading-relaxed text-lg">
+                        La nostra cantina continua a crescere generazione dopo generazione attraverso esperienza, attenzione quotidiana e una continua ricerca della qualità.
+                    </p>
+                </div>
+            </div>
+
+            <div class="reveal reveal-delay-3 text-ivory/60 font-light leading-relaxed text-lg max-w-4xl mb-20 pb-20 border-b border-ivory/10">
+                Manteniamo una produzione volutamente limitata per seguire ogni dettaglio con maggiore cura.
+            </div>
+
+            <!-- Image Grid -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+                <div class="reveal img-luxury col-span-2 row-span-2">
+                    <img 
+                        src="https://images.unsplash.com/photo-1474722883778-792e7990302f?w=900&q=80" 
+                        alt="Vigneto panoramico" 
+                        class="w-full h-full object-cover aspect-square"
+                    >
+                </div>
+                <div class="reveal reveal-delay-1 img-luxury">
+                    <img 
+                        src="https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=450&q=80" 
+                        alt="Uva in vigna" 
+                        class="w-full h-full object-cover aspect-square"
+                    >
+                </div>
+                <div class="reveal reveal-delay-2 img-luxury">
+                    <img 
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuUKEVu8z42IMy9xXprkSIxZ39J1oPxNiyKefimJngp7spq5EV6er22nQOgVqtQNCjdAb3kaBoJ95_A1ndn2LuHNuTY0oQZgOhnKEylg&s=10" 
+                        alt="Dettaglio uva" 
+                        class="w-full h-full object-cover aspect-square"
+                    >
+                </div>
+                <div class="reveal reveal-delay-3 img-luxury">
+                    <img 
+                        src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=450&q=80" 
+                        alt="Cantina interna" 
+                        class="w-full h-full object-cover aspect-square"
+                    >
+                </div>
+                <div class="reveal reveal-delay-4 img-luxury">
+                    <img 
+                        src="https://images.unsplash.com/photo-1546548970-71785318a17b?w=450&q=80" 
+                        alt="Botti in cantina" 
+                        class="w-full h-full object-cover aspect-square"
+                    >
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WINE COLLECTION SECTION -->
+    <section id="vini" class="py-24 lg:py-40 bg-ivory relative">
+        <div class="max-w-[1600px] mx-auto px-8 lg:px-16">
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <div class="reveal mb-6">
+                    <p style="color: white;" class="text-earth  uppercase tracking-[0.4em] font-medium">Selezione Curata</p>
+                </div>
+                <h2 class="reveal reveal-delay-1 font-editorial text-4xl lg:text-6xl text-charcoal font-light mb-6">
+                    I NOSTRI VINI
+                </h2>
+                <p class="reveal reveal-delay-2 text-charcoal/60 font-light leading-relaxed text-lg">
+                    Una produzione volutamente limitata che valorizza il carattere autentico del territorio e della nostra cantina.
+                </p>
+                <div class="reveal reveal-delay-3 w-16 h-px bg-wine/40 mx-auto mt-10"></div>
+            </div>
+
+            <!-- Wine Cards Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
+                <!-- Wine Card 1 -->
+                <div class="reveal wine-card group bg-charcoal rounded-sm overflow-hidden">
+                    <div class="aspect-[3/4] relative overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1584916201218-f4242ceb4809?w=600&q=80" 
+                            alt="Barolo Riserva" 
+                            class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+                        >
+                        <div class="absolute top-6 left-6 bg-wine text-ivory px-4 py-2 text-xs uppercase tracking-wider">
+                            Riserva
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <p class="text-ivory/40 text-xs uppercase tracking-[0.2em] mb-2">Piemonte DOCG</p>
+                        <h3 class="font-editorial text-2xl text-ivory mb-3">Barolo Riserva 2018</h3>
+                        <p class="text-ivory/50 text-sm font-light leading-relaxed mb-6">
+                            Nebbiolo 100%. Affinamento 36 mesi in botte grande. Note di rosa secca, tarassaco e spezie dolci.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-editorial text-xl text-ivory">€ 85,00</span>
+                            <button class="btn-luxury border border-ivory/30 text-ivory px-5 py-2 text-xs uppercase tracking-wider hover:border-wine hover:bg-wine/20 transition-all">
+                                Aggiungi
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wine Card 2 -->
+                <div class="reveal reveal-delay-1 wine-card group bg-charcoal rounded-sm overflow-hidden">
+                    <div class="aspect-[3/4] relative overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=600&q=80" 
+                            alt="Barbera d'Asti" 
+                            class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+                        >
+                        <div class="absolute top-6 left-6 bg-olive text-ivory px-4 py-2 text-xs uppercase tracking-wider">
+                            Classico
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <p class="text-ivory/40 text-xs uppercase tracking-[0.2em] mb-2">Piemonte DOCG</p>
+                        <h3 class="font-editorial text-2xl text-ivory mb-3">Barbera d'Asti 2022</h3>
+                        <p class="text-ivory/50 text-sm font-light leading-relaxed mb-6">
+                            Barbera 100%. Vivace ed elegante, con note di ciliegia matura, viola e una piacevole acidità.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-editorial text-xl text-ivory">€ 32,00</span>
+                            <button class="btn-luxury border border-ivory/30 text-ivory px-5 py-2 text-xs uppercase tracking-wider hover:border-wine hover:bg-wine/20 transition-all">
+                                Aggiungi
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wine Card 3 -->
+                <div class="reveal reveal-delay-2 wine-card group bg-charcoal rounded-sm overflow-hidden">
+                    <div class="aspect-[3/4] relative overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1547595628-c61a29f496f0?w=600&q=80" 
+                            alt="Moscato d'Asti" 
+                            class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+                        >
+                        <div class="absolute top-6 left-6 bg-earth text-ivory px-4 py-2 text-xs uppercase tracking-wider">
+                            Dolce
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <p class="text-ivory/40 text-xs uppercase tracking-[0.2em] mb-2">Piemonte DOCG</p>
+                        <h3 class="font-editorial text-2xl text-ivory mb-3">Moscato d'Asti 2023</h3>
+                        <p class="text-ivory/50 text-sm font-light leading-relaxed mb-6">
+                            Moscato Bianco. Aromatico e delicato, con profumi di pesca bianca, agrumi e fiori d'arancio.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-editorial text-xl text-ivory">€ 24,00</span>
+                            <button class="btn-luxury border border-ivory/30 text-ivory px-5 py-2 text-xs uppercase tracking-wider hover:border-wine hover:bg-wine/20 transition-all">
+                                Aggiungi
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wine Card 4 -->
+                <div class="reveal reveal-delay-3 wine-card group bg-charcoal rounded-sm overflow-hidden">
+                    <div class="aspect-[3/4] relative overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1598618356794-eb1720430eb4?w=600&q=80" 
+                            alt="Spumante Metodo Classico" 
+                            class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+                        >
+                        <div class="absolute top-6 left-6 text-ivory px-4 py-2 text-xs uppercase tracking-wider" style="background-color: rgb(212 175 55);">
+                            Spumante
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <p class="text-ivory/40 text-xs uppercase tracking-[0.2em] mb-2">Piemonte DOC</p>
+                        <h3 class="font-editorial text-2xl text-ivory mb-3">Spumante Brut 2019</h3>
+                        <p class="text-ivory/50 text-sm font-light leading-relaxed mb-6">
+                            Metodo Classico, 24 mesi sui lieviti. Perlage fine, sentori di pane tostato e frutta a polpa gialla.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-editorial text-xl text-ivory">€ 42,00</span>
+                            <button class="btn-luxury border border-ivory/30 text-ivory px-5 py-2 text-xs uppercase tracking-wider hover:border-wine hover:bg-wine/20 transition-all">
+                                Aggiungi
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Wine Card 5 -->
+                <div class="reveal reveal-delay-4 wine-card group bg-charcoal rounded-sm overflow-hidden">
+                    <div class="aspect-[3/4] relative overflow-hidden">
+                        <img 
+                            src="https://www.investimentoredditizioesostenibile.it/wp-content/uploads/2020/12/etf-invecchiamento-popolazione.jpg" 
+                            alt="Nebbiolo Langhe" 
+                            class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+                        >
+                        <div class="absolute top-6 left-6 bg-wine-dark text-ivory px-4 py-2 text-xs uppercase tracking-wider">
+                            Selezione
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <p class="text-ivory/40 text-xs uppercase tracking-[0.2em] mb-2">Langhe DOC</p>
+                        <h3 class="font-editorial text-2xl text-ivory mb-3">Nebbiolo Langhe 2021</h3>
+                        <p class="text-ivory/50 text-sm font-light leading-relaxed mb-6">
+                            Espressione pura del territorio. Tannini eleganti, complessità aromatica e grande longevità.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="font-editorial text-xl text-ivory">€ 38,00</span>
+                            <button class="btn-luxury border border-ivory/30 text-ivory px-5 py-2 text-xs uppercase tracking-wider hover:border-wine hover:bg-wine/20 transition-all">
+                                Aggiungi
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View All Card -->
+                <div class="reveal reveal-delay-4 wine-card group bg-cream rounded-sm overflow-hidden flex items-center justify-center min-h-[400px] cursor-pointer">
+                    <div class="text-center p-8">
+                        <div class="w-16 h-16 mx-auto mb-6 rounded-full border border-charcoal/20 flex items-center justify-center group-hover:border-wine group-hover:bg-wine/5 transition-all duration-500">
+                            <svg class="w-6 h-6 text-charcoal/60 group-hover:text-wine transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-editorial text-2xl text-charcoal mb-2">Tutta la Collezione</h3>
+                        <p class="text-charcoal/50 text-sm font-light">Scopri tutti i nostri vini</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- B2B CTA SECTION -->
+    <section id="b2b" class="py-24 lg:py-40 bg-wine-dark relative overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute inset-0">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-wine/20 rounded-full blur-[150px]"></div>
+        </div>
+
+        <div class="max-w-[1200px] mx-auto px-8 lg:px-16 relative">
+            <div class="text-center">
+                <!-- Icon -->
+                <div class="reveal mb-12">
+                    <div class="w-20 h-20 mx-auto border border-ivory/20 rounded-full flex items-center justify-center">
+                        <svg class="w-8 h-8 text-ivory/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Label -->
+                <div class="reveal mb-8">
+                    <p class="text-ivory/40 text-xs uppercase tracking-[0.4em] font-medium">Partnership Esclusive</p>
+                </div>
+
+                <!-- Title -->
+                <h2 class="reveal reveal-delay-1 font-editorial text-3xl lg:text-5xl xl:text-6xl text-ivory leading-tight font-light mb-8 max-w-4xl mx-auto">
+                    LA QUALITÀ CHE SCEGLI<br>
+                    <span class="italic text-wine/80">RACCONTA ANCHE LA TUA ATTIVITÀ.</span>
+                </h2>
+
+                <!-- Description -->
+                <p class="reveal reveal-delay-2 text-ivory/50 font-light leading-relaxed text-lg max-w-2xl mx-auto mb-12">
+                    Offriamo condizioni riservate a ristoranti, enoteche, hotel e attività selezionate che condividono la nostra visione dell'eccellenza italiana.
+                </p>
+
+                <!-- Benefits -->
+                <div class="reveal reveal-delay-3 grid sm:grid-cols-3 gap-8 mb-16 max-w-3xl mx-auto">
+                    <div class="text-center">
+                        <p class="font-editorial text-3xl text-ivory mb-2">-25%</p>
+                        <p class="text-ivory/40 text-sm">Su Ordini B2B</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="font-editorial text-3xl text-ivory mb-2">Spedizione</p>
+                        <p class="text-ivory/40 text-sm">Gratuita</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="font-editorial text-3xl text-ivory mb-2">Supporto</p>
+                        <p class="text-ivory/40 text-sm">Dedicato</p>
+                    </div>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="reveal reveal-delay-4 flex flex-wrap justify-center gap-4">
+                    <a href="#" class="btn-luxury inline-flex items-center gap-3 bg-ivory text-charcoal px-10 py-5 text-sm uppercase tracking-[0.2em] font-medium hover:bg-cream transition-colors">
+                        <span>Richiedi Catalogo B2B</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="inline-flex items-center gap-3 border border-ivory/30 text-ivory px-10 py-5 text-sm uppercase tracking-[0.2em] font-light hover:border-ivory/60 hover:bg-ivory/5 transition-all duration-500">
+                        <span>Contatta il Team</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contatti" class="bg-charcoal pt-24 lg:pt-32 pb-12">
+        <div class="max-w-[1600px] mx-auto px-8 lg:px-16">
+            <!-- Main Footer Content -->
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 pb-16 border-b border-ivory/10">
+                <!-- Brand Column -->
+                <div class="lg:col-span-4">
+                    <a href="#" class="inline-block mb-8 group">
+                        <div class="flex items-center gap-3">
+                            <svg class="w-12 h-12 text-ivory transition-transform duration-500 group-hover:scale-105" viewBox="0 0 48 48" fill="none">
+                                <path d="M24 4C13 4 4 13 4 24s9 20 20 20 20-9 20-20S35 4 24 4z" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M16 18c0-4 3.5-8 8-8s8 4 8 8c0 6-8 14-8 14s-8-8-8-14z" stroke="currentColor" stroke-width="1.2"/>
+                                <path d="M24 22v12M20 26h8" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+                            </svg>
+                            <span class="font-editorial text-3xl text-ivory tracking-wide">Marchesi</span>
+                        </div>
+                    </a>
+                    <p class="text-ivory/40 font-light leading-relaxed mb-8 max-w-sm">
+                        Dal 1892, quattro generazioni dedicate all'eccellenza viticola nelle colline del Piemonte.
+                    </p>
+                    <!-- Social Icons -->
+                    <div class="flex gap-4">
+                        <a href="#" class="w-11 h-11 border border-ivory/20 rounded-full flex items-center justify-center text-ivory/50 hover:border-wine hover:text-wine transition-all duration-400">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="w-11 h-11 border border-ivory/20 rounded-full flex items-center justify-center text-ivory/50 hover:border-wine hover:text-wine transition-all duration-400">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="w-11 h-11 border border-ivory/20 rounded-full flex items-center justify-center text-ivory/50 hover:border-wine hover:text-wine transition-all duration-400">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Links Columns -->
+                <div class="lg:col-span-2">
+                    <h4 class="text-ivory text-xs uppercase tracking-[0.2em] mb-6 font-medium">Vini</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-ivory/50 hover:text-wine transition-colors font-light text-sm">Vini Rossi</a></li>
+                        <li><a href="#" class="text-ivory/50 hover:text-wine transition-colors font-light text-sm">Vini Bianchi</a></li>
+                        <li><a href="#" class="text-ivory/50 hover:text-wine transition-colors font-light text-sm">Spumanti</a></li>
+                        <li><a href="#" class="text-ivory/50 hover:text-wine transition-colors font-light text-sm">Riserve</a></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-2">
+                    <h4 class="text-ivory text-xs uppercase tracking-[0.2em] mb-6 font-medium">Azienda</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-ivory/50 hover:text-wine transition-colors font-light text-sm">La Nostra Storia</a></li>
+                        <li><a href="#" class="text-ivory/50 hover:text-wine transition-colors font-light text-sm">Il Territorio</a></li>
+                        <li><a href="#" class="text-ivory/50 hover:text-wine transition-colors font-light text-sm">La Famiglia</a></li>
+                        <li><a href="#" class="text-ivory/50 hover:text-wine transition-colors font-light text-sm">Visite in Cantina</a></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-2">
+                    <h4 class="text-ivory text-xs uppercase tracking-[0.2em] mb-6 font-medium">Servizi</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-ivory/50 hover:text-wine transition-colors font-light text-sm">B2B & HoReCa</a></li>
+                        <li><a href="#" class="text-ivory/50 hover:text-wine transition-colors font-light text-sm">Eventi Privati</a></li>
+                        <li><a href="#" class="text-ivory/50 hover:text-wine transition-colors font-light text-sm">Gift Box</a></li>
+                        <li><a href="#" class="text-ivory/50 hover:text-wine transition-colors font-light text-sm">Spedizioni</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Column -->
+                <div class="lg:col-span-2">
+                    <h4 class="text-ivory text-xs uppercase tracking-[0.2em] mb-6 font-medium">Contatti</h4>
+                    <ul class="space-y-4 text-ivory/50 font-light text-sm">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-4 h-4 mt-1 text-wine/60 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            <span>Via delle Vigne, 42<br>12050 Serralunga d'Alba (CN)</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-4 h-4 text-wine/60 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            <a href="mailto:info@cantinamarchesi.it" class="hover:text-wine transition-colors">info@cantinamarchesi.it</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-4 h-4 text-wine/60 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                            </svg>
+                            <a href="tel:+390173567890" class="hover:text-wine transition-colors">+39 0173 567 890</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Footer -->
+            <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-ivory/30 text-sm font-light">
+                    © 2026 Cantina Marchesi. Tutti i diritti riservati.
+                </p>
+                <div class="flex gap-8 text-ivory/30 text-sm font-light">
+                    <a href="#" class="hover:text-ivory/60 transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-ivory/60 transition-colors">Cookie Policy</a>
+                    <a href="#" class="hover:text-ivory/60 transition-colors">Termini e Condizioni</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize variables first
+        const navbar = document.getElementById('navbar');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        let lastScrollY = window.scrollY;
+
+        // Scroll-based navbar styling
+        function handleNavbar() {
+            if (window.scrollY > 100) {
+                navbar.classList.add('bg-ivory/95', 'backdrop-blur-md', 'shadow-sm', 'py-4', 'lg:py-6');
+                navbar.classList.remove('py-6', 'lg:py-8');
+            } else {
+                navbar.classList.remove('bg-ivory/95', 'backdrop-blur-md', 'shadow-sm', 'py-4', 'lg:py-6');
+                navbar.classList.add('py-6', 'lg:py-8');
+            }
+        }
+
+        // Intersection Observer for reveal animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    // Trigger luxury lines within the element
+                    entry.target.querySelectorAll('.luxury-line').forEach(line => {
+                        line.classList.add('active');
+                    });
+                }
+            });
+        }, observerOptions);
+
+        // Observe all reveal elements
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        document.querySelectorAll('.luxury-line').forEach(el => observer.observe(el));
+
+        // Mobile menu toggle
+        let isMobileMenuOpen = false;
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            isMobileMenuOpen = !isMobileMenuOpen;
+            
+            if (isMobileMenuOpen) {
+                mobileMenu.classList.remove('invisible', 'opacity-0');
+                mobileMenu.classList.add('visible', 'opacity-100');
+                document.body.style.overflow = 'hidden';
+            } else {
+                mobileMenu.classList.add('invisible', 'opacity-0');
+                mobileMenu.classList.remove('visible', 'opacity-100');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Close mobile menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                isMobileMenuOpen = false;
+                mobileMenu.classList.add('invisible', 'opacity-0');
+                mobileMenu.classList.remove('visible', 'opacity-100');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Parallax effect for hero
+        const heroSection = document.querySelector('.hero-parallax') || document.querySelector('section:first-of-type');
+        
+        window.addEventListener('scroll', () => {
+            handleNavbar();
+            lastScrollY = window.scrollY;
+        }, { passive: true });
+
+        // Initialize navbar state
+        handleNavbar();
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add subtle mouse movement effect to hero
+        const hero = document.querySelector('section:first-of-type');
+        if (hero) {
+            hero.addEventListener('mousemove', (e) => {
+                const rect = hero.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                
+                const floatingElements = hero.querySelectorAll('.float-animation');
+                floatingElements.forEach((el, index) => {
+                    const speed = (index + 1) * 10;
+                    el.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+                });
+            });
+        }
+
+        // Initialize first set of reveals immediately for above-fold content
+        setTimeout(() => {
+            document.querySelectorAll('section:first-of-type .reveal').forEach(el => {
+                el.classList.add('active');
+            });
+            document.querySelectorAll('section:first-of-type .luxury-line').forEach(line => {
+                line.classList.add('active');
+            });
+        }, 300);
+
+        // Tab functionality for wine categories (visual only)
+        const tabItems = document.querySelectorAll('.tab-item');
+        tabItems.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabItems.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
